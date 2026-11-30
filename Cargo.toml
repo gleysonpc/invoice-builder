@@ -23,6 +23,11 @@ objc = "0.2"
 image = { version = "0.25", default-features = false, features = ["png", "ico"] }
 winresource = "0.1.34"
 
+# xattr 0.2.3 does not compile on Linux with recent libc (missing ENOATTR);
+# see vendor/xattr/PATCHED.md.
+[patch.crates-io]
+xattr = { path = "vendor/xattr" }
+
 [profile.release]
 opt-level = 3
 lto = "thin"
